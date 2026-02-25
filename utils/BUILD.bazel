@@ -1,0 +1,11 @@
+load("@rules_python//python:defs.bzl", "py_library")
+load("@my_deps//:requirements.bzl", "requirement")
+
+py_library(
+    name = "ip_formatter",
+    srcs = ["ip_formatter.py"],
+    deps = [
+        requirement("python-dateutil"),
+    ],
+    visibility = ["//visibility:public"],
+)
