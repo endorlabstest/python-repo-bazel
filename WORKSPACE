@@ -1,23 +1,23 @@
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 
-# Specify the version of the rules_python you want to use
 http_archive(
     name = "rules_python",
-    sha256 = "b6d46438523a3ec0f3cead544190ee13223a52f6a6765a29eae7b7cc24cc83a0",
-    url = "https://github.com/bazelbuild/rules_python/releases/download/0.1.0/rules_python-0.1.0.tar.gz",
+    sha256 = "ca2671529884e3ecb5b79d6a5608c7373a82078c3553b1fa53206e6b9dddab34",
+    strip_prefix = "rules_python-0.38.0",
+    url = "https://github.com/bazelbuild/rules_python/releases/download/0.38.0/rules_python-0.38.0.tar.gz",
 )
 
-# Initialize rules_python
 load("@rules_python//python:repositories.bzl", "py_repositories")
 
 py_repositories()
 
-# Load the pip_install rule
-load("@rules_python//python:pip.bzl", "pip_install")
+load("@rules_python//python:pip.bzl", "pip_parse")
 
-# Create a central repo that knows about the dependencies needed for our Python code.
-pip_install(
+pip_parse(
     name = "my_deps",
-    requirements = "//:requirements.txt",
+    requirements_lock = "//:requirements.txt",
 )
 
+load("@my_deps//:requirements.bzl", "install_deps")
+
+install_deps()

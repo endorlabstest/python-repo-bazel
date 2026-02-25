@@ -1,5 +1,5 @@
 import unittest
-from main import get_external_ip
+from my_app import get_external_ip
 
 class TestMain(unittest.TestCase):
     def test_get_external_ip(self):
