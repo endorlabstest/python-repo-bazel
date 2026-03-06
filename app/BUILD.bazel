@@ -8,6 +8,9 @@ py_binary(
     deps = [
         requirement("requests"),
         "//utils:ip_formatter",
+        "//utils:yaml_utils",
+        "//utils:template_utils",
+        "//utils:xml_utils",
     ],
 )
 

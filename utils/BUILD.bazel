@@ -9,3 +9,31 @@ py_library(
     ],
     visibility = ["//visibility:public"],
 )
+
+py_library(
+    name = "yaml_utils",
+    srcs = ["yaml_utils.py"],
+    deps = [
+        requirement("pyyaml"),
+    ],
+    visibility = ["//visibility:public"],
+)
+
+py_library(
+    name = "template_utils",
+    srcs = ["template_utils.py"],
+    deps = [
+        requirement("Jinja2"),
+        requirement("MarkupSafe"),
+    ],
+    visibility = ["//visibility:public"],
+)
+
+py_library(
+    name = "xml_utils",
+    srcs = ["xml_utils.py"],
+    deps = [
+        requirement("lxml"),
+    ],
+    visibility = ["//visibility:public"],
+)
